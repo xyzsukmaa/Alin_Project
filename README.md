@@ -49,7 +49,7 @@ Project ini dibuat sebagai bentuk penerapan materi mata kuliah Aljabar Linier, k
 - `app/Services/LinearAlgebra.php`
 - `app/Support/Fraction.php`
 - `resources/views/aljabar/`
-- 
+  
 Alur kerja: pengguna mengisi matriks dan memilih operasi → form dikirim ke `/hitung` → controller memanggil `LinearAlgebra::jalankan()` → hasil dan langkah ditampilkan kembali di halaman.
 
 ## 8. Penerapan Aljabar Linier dalam Program
