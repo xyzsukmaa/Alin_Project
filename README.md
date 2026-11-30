@@ -11,14 +11,12 @@
 
 Melalui aplikasi ini, pengguna mengisi elemen-elemen matriks pada kotak-kotak yang tersedia, memilih operasi, lalu hasil dihitung secara otomatis. Selain hasil akhir, aplikasi menampilkan langkah-langkah pengerjaannya sehingga pengguna dapat memahami penerapan konsep matriks dalam perhitungan matematika.
 
-Project ini dibuat sebagai bentuk penerapan materi mata kuliah Aljabar Linier, khususnya pada konsep matriks, determinan, invers, dan sistem persamaan linear. Seluruh algoritma ditulis manual tanpa library matriks.
+Project ini dibuat sebagai bentuk penerapan materi mata kuliah Aljabar Linier, khususnya pada konsep matriks, determinan, invers, dan sistem persamaan linear.
 
 ## 2. Tujuan Project
 
 - Mengimplementasikan konsep Aljabar Linier ke dalam sebuah aplikasi.
 - Mempermudah proses perhitungan menggunakan matriks.
-- Membantu pengguna memahami operasi matriks lewat langkah pengerjaan yang ditampilkan.
-- Menerapkan konsep matematika ke dalam pemrograman sebagai salah satu bidang penerapan Teknik Informatika.
 
 ## 3. Konsep Aljabar Linier yang Digunakan
 
@@ -40,28 +38,18 @@ Project ini dibuat sebagai bentuk penerapan materi mata kuliah Aljabar Linier, k
 ## 5. Teknologi yang Digunakan
 
 - **Bahasa Pemrograman:** PHP
-- **Framework:** Laravel (pola MVC), tanpa database
-- **Platform:** Web (diakses lewat browser)
-- **Tampilan:** Blade, HTML, CSS, dan sedikit JavaScript untuk kotak matriks
-
-## 6. Cara Menjalankan Program
-
-1. Pastikan PHP dan Composer sudah terpasang.
-2. Download atau clone repository project, atau buat proyek Laravel baru dengan `composer create-project laravel/laravel aljabar-linear`, lalu salin folder `app/`, `resources/`, dan `routes/` dari project ini ke dalamnya.
-3. Di folder proyek, jalankan `composer install` (jika folder `vendor/` belum ada).
-4. Siapkan konfigurasi: `cp .env.example .env` (Windows: `copy .env.example .env`), lalu `php artisan key:generate`.
-5. Karena aplikasi tidak memakai database, ubah di `.env`: `SESSION_DRIVER=file` dan `CACHE_STORE=file`.
-6. Jalankan `php artisan serve`, lalu buka http://127.0.0.1:8000.
-7. Isi kotak matriks, pilih operasi, klik **Hitung**, dan lihat hasil serta langkahnya.
-
-## 7. Arsitektur Program
+- **Framework:** Laravel 
+- **Platform:** Web Local
+- **Tampilan:** Blade, HTML, CSS, dan JavaScript
+  
+## 6. Arsitektur Program
 
 - `routes/web.php`: GET `/` (halaman utama) dan POST `/hitung` (proses perhitungan).
-- `app/Http/Controllers/AljabarController.php`: memvalidasi input, memanggil service, dan mengirim hasil ke tampilan.
-- `app/Services/LinearAlgebra.php`: seluruh algoritma aljabar linear beserta pencatatan langkah.
-- `app/Support/Fraction.php`: aritmetika pecahan eksak.
-- `resources/views/aljabar/`: tampilan (form kotak matriks, hasil, dan langkah pengerjaan).
-
+- `app/Http/Controllers/AljabarController.php`
+- `app/Services/LinearAlgebra.php`
+- `app/Support/Fraction.php`
+- `resources/views/aljabar/`
+- 
 Alur kerja: pengguna mengisi matriks dan memilih operasi → form dikirim ke `/hitung` → controller memanggil `LinearAlgebra::jalankan()` → hasil dan langkah ditampilkan kembali di halaman.
 
 ## 8. Penerapan Aljabar Linier dalam Program
